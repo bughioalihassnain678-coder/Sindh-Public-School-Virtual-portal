@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sindh Public School | Virtual Learning</title>
+<style>
+:root{--bg:#f1f5fb;--surface:#ffffff;--surface2:#e8eff8;--text:#172b45;--muted:#52677f;--line:#d5e0ed;--blue:#1f548f;--blue2:#3979b8;--soft:#e1edfb;--green:#24775d;--shadow:0 8px 26px rgba(31,68,112,.10)}
+[data-theme="dark"]{--bg:#101a28;--surface:#182638;--surface2:#223349;--text:#edf4fc;--muted:#a8b7c9;--line:#30445b;--blue:#8db8ec;--blue2:#6d9fd7;--soft:#243b56;--green:#72c6a4;--shadow:0 8px 28px rgba(0,0,0,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0} .app{min-height:100vh;display:flex}
+.sidebar{width:250px;background:var(--surface);border-right:1px solid var(--line);padding:22px 16px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 7px 22px;border-bottom:1px solid var(--line)}
+.brand img{width:54px;height:54px;object-fit:contain;border-radius:14px;background:#fff}
+.brand strong{display:block;font-family:Georgia,serif;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.1px}
+.nav-label{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1.5px;margin:24px 10px 9px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:var(--muted);text-decoration:none;font-size:14px;margin:3px 0}
+.nav a:hover,.nav a.active{background:var(--soft);color:var(--blue);font-weight:700}.ico{width:22px;text-align:center;font-size:17px}
+.sidebar-foot{margin:24px 5px 0;padding:14px;background:var(--surface2);border-radius:13px;color:var(--muted);font-size:12px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:22px 30px 45px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}
+.actions{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px}
+.iconbtn{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);font-size:17px}
+.hero{border-radius:20px;padding:36px 40px;background:linear-gradient(115deg,#173d70,#28649c 58%,#477fae);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-65px;top:-145px;box-shadow:0 0 0 32px rgba(255,255,255,.04),0 0 0 65px rgba(255,255,255,.035)}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d7e8f9;font-weight:700}
+.hero h1{font-family:Georgia,serif;font-size:clamp(30px,4vw,47px);line-height:1.12;margin:12px 0 10px;max-width:680px}
+.hero p{margin:0;color:#e2edf8;max-width:610px;font-size:14px}
+.hero-bottom{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn-primary,.btn-outline{padding:10px 16px;border-radius:9px;font-size:13px;font-weight:700}
+.btn-primary{background:#fff;color:#204d7e}.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px;gap:12px}
+.section-head h2{font-size:19px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.link{color:var(--blue);font-size:12px;text-decoration:none;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.class-card,.feature,.subject,.book,.gallery-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.class-card{padding:17px 15px;display:flex;align-items:center;gap:12px;transition:.2s}.class-card:hover,.feature:hover,.subject:hover{transform:translateY(-2px)}
+.class-num{width:43px;height:43px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:17px}
+.class-card b{display:block;font-size:14px}.class-card small{color:var(--muted);font-size:11px}
+.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.feature{padding:18px}.feature .symbol{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:19px;margin-bottom:12px}
+.feature b{font-size:14px}.feature p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.subject{padding:14px;display:flex;gap:12px;align-items:center}.subject .symbol{font-size:22px;width:40px;text-align:center}.subject b{font-size:13px}.subject small{display:block;color:var(--muted);font-size:11px}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:28px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}
+.panel h3{font-size:15px;margin:0 0 5px}.panel p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.gallery{display:flex;gap:12px}.gallery-card{flex:1;min-height:115px;padding:14px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,var(--surface2),var(--surface))}
+.gallery-card .avatar{font-size:26px;margin-bottom:auto}.gallery-card b{font-size:12px}.gallery-card small{font-size:11px;color:var(--muted)}
+.chat-fab{position:fixed;right:24px;bottom:22px;background:#24578e;color:#fff;border-radius:999px;padding:13px 18px;box-shadow:0 8px 24px rgba(20,62,107,.28);font-weight:700;z-index:8}
+.chatbox{display:none;position:fixed;right:24px;bottom:82px;width:min(360px,calc(100vw - 32px));height:430px;background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:0 16px 50px rgba(0,0,0,.2);z-index:9;overflow:hidden}
+.chatbox.open{display:flex;flex-direction:column}.chathead{background:#234f87;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}.chathead small{display:block;color:#d7e6f6;font-size:11px}.chatmessages{padding:14px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}.msg{padding:10px 12px;border-radius:12px;max-width:88%;font-size:13px;background:var(--surface2)}.msg.user{align-self:flex-end;background:var(--soft);color:var(--text)}.chatnote{font-size:10px;color:var(--muted);padding:0 14px 7px}.chatinput{display:flex;padding:10px;gap:7px;border-top:1px solid var(--line)}.chatinput input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--bg);color:var(--text)}.chatinput button{background:#24578e;color:#fff;border-radius:9px;padding:0 13px}
+.mobile-menu{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.show{transform:translateX(0)}.main{margin:0;width:100%;padding:16px}.mobile-menu{display:inline-block}.hero{padding:27px 23px}.grid{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.topbar{align-items:flex-start}.actions{gap:5px}.pill{padding:7px 8px}.gallery{flex-direction:column}}
+@media(max-width:420px){.grid,.features,.subjects{grid-template-columns:1fr}.hero h1{font-size:31px}}
+
+.page{display:none;animation:fadeIn .2s ease}.page.active{display:block}
+@keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-title{font: bold 28px Georgia,serif;margin:8px 0 5px}.page-intro{color:var(--muted);font-size:13px;margin:0 0 22px}
+.page-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}
+.info-card h3{font-size:14px;margin:0 0 6px}.info-card p{font-size:12px;color:var(--muted);margin:0}
+.action-small{background:var(--soft);color:var(--blue);padding:7px 10px;border-radius:8px;font-weight:700;font-size:11px;margin-top:12px}
+.photo-placeholder{height:150px;background:var(--surface2);border-radius:11px;display:grid;place-items:center;font-size:38px;margin-bottom:10px}
+.footer-credit{text-align:center;color:var(--muted);font-size:11px;padding:22px 0 0}
+@media(max-width:760px){.page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.page-grid{grid-template-columns:1fr}}
+
+.brand-mark{width:48px;height:48px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:900;letter-spacing:1px;font-size:14px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.hero-copy{position:relative;z-index:1;max-width:740px}
+.hero-logo{position:relative;z-index:1;flex:0 0 150px;width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:9px;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.topic-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.topic-chip{font-size:11px;padding:6px 9px;border-radius:7px;background:var(--surface2);color:var(--muted)}
+.book-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.book-links a{display:inline-block;text-decoration:none;background:var(--soft);color:var(--blue);padding:8px 11px;border-radius:8px;font-size:11px;font-weight:800}
+.ai-config{display:flex;gap:7px;padding:10px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.ai-config input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--text);font-size:11px}
+.ai-config button{background:var(--blue);color:white;border-radius:8px;padding:7px 9px;font-size:11px}
+.chatnote{padding:7px 12px 9px}
+@media(max-width:760px){.hero{align-items:flex-start}.hero-logo{width:82px;height:82px;flex-basis:82px}.hero h1{font-size:30px}}
+@media(max-width:480px){.hero-logo{width:64px;height:64px;flex-basis:64px}.hero{gap:12px;padding:23px 17px}.hero h1{font-size:25px}}
+
+.footer-school-logo{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;margin:0 auto 8px;display:inline-block}
+@media(max-width:760px){
+ .sidebar{width:min(270px,85vw)}
+ .main{padding:14px}
+ .topbar{flex-wrap:wrap}
+ .actions{margin-left:auto}
+ .hero{flex-wrap:wrap}
+ .hero-copy{min-width:0}
+}
+@media(max-width:420px){
+ .hero h1{overflow-wrap:anywhere}
+ .hero-bottom button{width:100%}
+ .page-grid{grid-template-columns:1fr}
+ .chatbox{right:12px;bottom:76px;width:calc(100vw - 24px)}
+ .chat-fab{right:12px;bottom:14px}
+}
+
+.subject-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);padding:13px 15px;border-radius:13px;margin-bottom:16px}
+.subject-filter label{font-size:12px;font-weight:800}
+.subject-filter select{min-width:150px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:9px 12px;font:inherit;font-size:13px}
+.subject-count{font-size:11px;color:var(--muted);margin-left:auto}
+.subject-topic-card{min-width:0}
+.subject-topic-card .subject-card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.subject-topic-card .subject-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--soft);font-size:19px;flex:0 0 auto}
+.subject-topic-card h3{margin:0;font-size:14px}
+.subject-topic-card .topic-total{font-size:10px;color:var(--muted)}
+.subject-topic-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.subject-topic-item{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:8px 9px;border-radius:8px;background:var(--surface2);color:var(--text);font-size:11px;border:1px solid transparent}
+.subject-topic-item:hover{border-color:var(--blue);background:var(--soft)}
+.subject-topic-item .point-no{font-size:10px;color:var(--blue);font-weight:800;min-width:19px}
+.subject-topic-item .point-arrow{margin-left:auto;color:var(--muted)}
+.topic-detail{margin-top:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;box-shadow:var(--shadow)}
+.topic-detail[hidden]{display:none}
+.topic-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.topic-detail h3{margin:3px 0 8px;font-size:18px}
+.eyebrow-small{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--blue)}
+.close-topic{width:30px;height:30px;border-radius:50%;background:var(--surface2);color:var(--text);font-size:20px}
+.topic-detail p{font-size:13px;color:var(--muted)}
+.topic-learning-steps{background:var(--surface2);padding:12px 15px;border-radius:10px;font-size:12px}
+.topic-learning-steps ol{margin:7px 0 0;padding-left:19px}
+.topic-learning-steps li{margin:4px 0}
+.topic-demo-note,.syllabus-note{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin-top:12px}
+@media(max-width:760px){.subject-filter{align-items:flex-start}.subject-count{width:100%;margin-left:0}}
+
+
+.chapter-section,.lesson-section{margin-top:20px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+.chapter-section[hidden],.lesson-section[hidden]{display:none}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.section-heading h2{font-size:21px;margin:4px 0}
+.section-heading p{font-size:12px;color:var(--muted);margin:0}
+.subject-select-card{text-align:left;cursor:pointer;width:100%;color:var(--text)}
+.open-subject-hint{display:block;margin-top:13px;color:var(--blue);font-size:11px;font-weight:800}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chapter-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);min-width:0}
+.chapter-card:hover{border-color:var(--blue);transform:translateY(-1px)}
+.chapter-number{font-size:9px;letter-spacing:1px;font-weight:900;color:var(--blue)}
+.chapter-card strong{font-size:14px;line-height:1.45}
+.chapter-open{font-size:10px;color:var(--muted);margin-top:3px}
+.back-small{flex:0 0 auto;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);padding:9px 11px;font-size:11px;font-weight:800}
+.lesson-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;background:var(--surface2);border-radius:10px;margin-bottom:14px}
+.lesson-toolbar span{font-size:11px;color:var(--muted)}
+.lesson-toolbar button:disabled{opacity:.65;cursor:wait}
+.lesson-content{padding:16px 18px;border:1px solid var(--line);border-radius:12px;line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+.lesson-content h3{font-size:16px;color:var(--blue);margin:20px 0 8px}
+.lesson-content p{margin:8px 0}
+.lesson-content ul{padding-left:22px;margin:8px 0 14px}
+.lesson-content li{margin:6px 0}
+.lesson-placeholder,.lesson-loading,.lesson-error{padding:16px;border-radius:10px;background:var(--surface2)}
+.lesson-placeholder p,.lesson-error p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.lesson-loading{color:var(--blue);font-weight:700}
+.lesson-error{border-left:3px solid #c45c5c}
+@media(max-width:650px){.chapter-grid{grid-template-columns:1fr}.section-heading{flex-direction:column}.back-small{align-self:flex-start}.lesson-toolbar button{width:100%}.lesson-content{padding:13px;font-size:13px}}
+
+
+.learning-point-card{display:block;width:100%;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}
+.learning-point-card:hover,.learning-point-card.active{border-color:var(--blue);background:var(--soft)}
+.learning-point-card strong{display:block;font-size:13px}
+.learning-point-card small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+:root:not([data-theme="dark"]) .pill,:root:not([data-theme="dark"]) .iconbtn{box-shadow:0 2px 8px rgba(35,75,120,.06)}
+:root:not([data-theme="dark"]) .panel,:root:not([data-theme="dark"]) .info-card,:root:not([data-theme="dark"]) .class-card,:root:not([data-theme="dark"]) .feature,:root:not([data-theme="dark"]) .subject{box-shadow:0 5px 18px rgba(35,75,120,.07)}
+:root:not([data-theme="dark"]) .subject-topic-item,:root:not([data-theme="dark"]) .chapter-card,:root:not([data-theme="dark"]) .learning-point-card{background:#edf3fa}
+:root:not([data-theme="dark"]) .subject-topic-item:hover,:root:not([data-theme="dark"]) .chapter-card:hover,:root:not([data-theme="dark"]) .learning-point-card:hover,:root:not([data-theme="dark"]) .learning-point-card.active{background:#e1edfb}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="data:image/jpeg;base64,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" alt="Sindh Public School logo"><div><strong>Sindh Public School</strong><small>VIRTUAL LEARNING</small></div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav">
+    <a class="active" href="#" data-page="dashboard"><span class="ico">⌂</span>Dashboard</a>
+    <a href="#" data-page="classes"><span class="ico">▦</span>Classes 6–10</a>
+    <a href="#" data-page="subjects"><span class="ico">◈</span>Subjects</a>
+    <a href="#" data-page="labs"><span class="ico">⚗</span>Virtual Labs</a>
+    <a href="#" data-page="practice"><span class="ico">✎</span>Practice Arena</a>
+    <a href="#" data-page="quizzes"><span class="ico">✓</span>Quizzes & Tests</a>
+    <a href="#" data-page="books"><span class="ico">▤</span>Books Library</a>
+    <a href="#" data-page="gallery"><span class="ico">▧</span>Gallery</a>
+  </nav>
+  <div class="nav-label">SCHOOL</div>
+  <nav class="nav"><a href="#" data-page="about"><span class="ico">ⓘ</span>About School</a><a href="#" data-page="settings"><span class="ico">⚙</span>Settings</a></nav>
+  <div class="sidebar-foot">A place to learn, explore and grow.<br><b style="color:var(--text)">Sindh Public School</b><br><b>Developed by Ali Hassnain</b></div>
+</aside>
+<main class="main" id="home">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button><div class="crumb">School Portal <span style="padding:0 6px">/</span><b>Home</b></div></div>
+    <div class="actions">
+      <select class="pill" id="language" aria-label="Language"><option value="English">EN · English</option><option value="Urdu">اردو</option><option value="Sindhi">سنڌي</option></select>
+      <button class="iconbtn" id="themeBtn" title="Toggle dark/light mode">☾</button>
+    </div>
+  </div>
+
+  <section class="page active" id="page-dashboard">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Welcome to your learning space</div>
+      <h1>SINDH PUBLIC SCHOOL</h1>
+      <p>Learn at your own pace. Explore subjects, practise concepts, discover science and build confidence every day.</p>
+      <div class="hero-bottom"><button class="btn-primary" onclick="showPage('classes')">Explore Classes&nbsp; →</button><button class="btn-outline" onclick="showPage('subjects')">Explore Subjects</button></div>
+    </div>
+    <div class="hero-logo"><img src="data:image/jpeg;base64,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" alt="Sindh Public School official logo"></div>
+  </section>
+
+  <div class="section-head" id="classes"><div><h2>Explore Your Class</h2><p>Choose your class to find lessons, books and practice material.</p></div><a class="link" href="#classes">View all classes</a></div>
+  <div class="grid">
+    <button class="class-card" type="button" onclick="openClassFromHome('6')" style="text-align:left;color:var(--text);font:inherit;width:100%;cursor:pointer"><div class="class-num">06</div><div><b>Class 6</b><small>Explore learning</small></div></button>
+    <button class="class-card" type="button" onclick="openClassFromHome('7')" style="text-align:left;color:var(--text);font:inherit;width:100%;cursor:pointer"><div class="class-num">07</div><div><b>Class 7</b><small>Explore learning</small></div></button>
+    <button class="class-card" type="button" onclick="openClassFromHome('8')" style="text-align:left;color:var(--text);font:inherit;width:100%;cursor:pointer"><div class="class-num">08</div><div><b>Class 8</b><small>Explore learning</small></div></button>
+    <button class="class-card" type="button" onclick="openClassFromHome('9')" style="text-align:left;color:var(--text);font:inherit;width:100%;cursor:pointer"><div class="class-num">09</div><div><b>Class 9</b><small>Explore learning</small></div></button>
+    <div class="class-card"><div class="class-num">10</div><div><b>Class 10</b><small>Explore learning</small></div></div>
+  </div>
+
+  <div class="section-head"><div><h2>Learning Centre</h2><p>Everything students need in one simple place.</p></div></div>
+  <div class="features">
+    <div class="feature" id="labs"><div class="symbol">⚗️</div><b>Virtual Labs</b><p>Explore science through guided interactive activities.</p></div>
+    <div class="feature" id="practice"><div class="symbol">✍️</div><b>Practice Arena</b><p>Practise questions and strengthen each topic.</p></div>
+    <div class="feature" id="quizzes"><div class="symbol">📝</div><b>Quizzes & Tests</b><p>Check understanding with topic-wise quizzes.</p></div>
+    <div class="feature" id="books"><div class="symbol">📚</div><b>Books Library</b><p>Separate digital textbook shelves for Classes 6–10.</p></div>
+  </div>
+
+  <div class="section-head" id="subjects"><div><h2>Subjects</h2><p>Choose a subject, then select the topic you want to study.</p></div><a class="link" href="#subjects">All subjects</a></div>
+  <div class="subjects">
+    <div class="subject"><div class="symbol">➗</div><div><b>Mathematics</b><small>Topics · Examples · Practice</small></div></div>
+    <div class="subject"><div class="symbol">⚛️</div><div><b>Physics</b><small>Concepts · Experiments · Quiz</small></div></div>
+    <div class="subject"><div class="symbol">🧪</div><div><b>Chemistry</b><small>Topics · Reactions · Practice</small></div></div>
+    <div class="subject"><div class="symbol">🧬</div><div><b>Biology</b><small>Lessons · Diagrams · Quiz</small></div></div>
+    <div class="subject"><div class="symbol">📖</div><div><b>English</b><small>Grammar · Reading · Writing</small></div></div>
+    <div class="subject"><div class="symbol">💻</div><div><b>Computer Science</b><small>Binary · Logic Gates · Coding</small></div></div>
+  </div>
+
+  <div class="lower">
+    <section class="panel" id="gallery"><h3>School Gallery</h3><p>Meet the people behind our learning community.</p><div class="gallery">
+      <div class="gallery-card"><div class="avatar">👤</div><b>School Principal</b><small>Photo to be added</small></div>
+      <div class="gallery-card"><div class="avatar">📷</div><b>School Team</b><small>Your photo & partner's photo</small></div>
+    </div></section>
+    <section class="panel" id="about"><h3>Learn with confidence</h3><p>A modern learning space for Classes 6 to 10.</p><p style="margin:0">Lessons, books, labs and practice resources are organised to make learning clear and accessible.</p></section>
+  </div>
+
+  </section>
+  <section class="page" id="page-classes">
+    <h1 class="page-title">Explore Classes</h1><p class="page-intro">Choose a class to find lessons, books, practice and quizzes.</p>
+    <div class="page-grid">
+      <button class="info-card" type="button" onclick="openClassFromHome('6')" style="text-align:left;color:var(--text);font:inherit;cursor:pointer"><h3>Class 6</h3><p>Class-wise subjects, lessons and books.</p><span class="open-subject-hint">Open class →</span></button>
+      <button class="info-card" type="button" onclick="openClassFromHome('7')" style="text-align:left;color:var(--text);font:inherit;cursor:pointer"><h3>Class 7</h3><p>Class-wise subjects, lessons and books.</p><span class="open-subject-hint">Open class →</span></button>
+      <button class="info-card" type="button" onclick="openClassFromHome('8')" style="text-align:left;color:var(--text);font:inherit;cursor:pointer"><h3>Class 8</h3><p>Class-wise subjects, lessons and books.</p><span class="open-subject-hint">Open class →</span></button>
+      <button class="info-card" type="button" onclick="openClassFromHome('9')" style="text-align:left;color:var(--text);font:inherit;cursor:pointer"><h3>Class 9</h3><p>Class-wise subjects, lessons and books.</p><span class="open-subject-hint">Open class →</span></button>
+      <button class="info-card" type="button" onclick="openClassFromHome('10')" style="text-align:left;color:var(--text);font:inherit;cursor:pointer"><h3>Class 10</h3><p>Class-wise subjects, lessons and books.</p><span class="open-subject-hint">Open class →</span></button>
+    </div>
+  </section>
+
+  <section class="page" id="page-subjects">
+    <h1 class="page-title">Class-wise Subjects & Topics</h1>
+    <p class="page-intro">Select a class to view its subjects and chapter-wise learning points.</p>
+    <div class="subject-filter">
+      <label for="subjectClassSelect">Select Class</label>
+      <select id="subjectClassSelect" onchange="renderClassSubjects()">
+        <option value="6">Class 6</option><option value="7">Class 7</option>
+        <option value="8">Class 8</option><option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+      </select>
+      <span id="subjectCount" class="subject-count"></span>
+    </div>
+    <div id="classSubjectsGrid" class="page-grid"></div>
+    <section id="chapterSection" class="chapter-section" hidden>
+      <div class="section-heading"><div><span class="eyebrow-small" id="selectedClassLabel">CLASS 6</span><h2 id="selectedSubjectHeading">Mathematics</h2><p>Select a chapter to open its lesson.</p></div><button class="back-small" onclick="backToSubjects()">← All subjects</button></div>
+      <div id="chaptersGrid" class="chapter-grid"></div>
+    </section>
+    <section id="lessonSection" class="lesson-section" hidden>
+      <div class="section-heading"><div><span class="eyebrow-small" id="lessonBreadcrumb">CLASS 6 · MATHEMATICS</span><h2 id="lessonHeading">Chapter title</h2><p>Chapter lesson: key points, definitions and examples.</p></div><button class="back-small" onclick="backToChapters()">← Chapters</button></div>
+      <div class="lesson-toolbar"><span id="lessonStatus">Choose a learning point</span><span>Saved lessons open without AI</span></div>
+      <div id="learningPointsGrid" class="chapter-grid"></div>
+      <div id="lessonContent" class="lesson-content" style="margin-top:14px">
+        <div class="lesson-placeholder"><b>Select a learning point</b><p>Its saved definition, explanation and example will appear here. You can also ask the AI Assistant a follow-up question.</p></div>
+      </div>
+    </section>
+    <p class="syllabus-note">Note: These are organised starter topic lists for the website demo, not a verified chapter-by-chapter transcription of the current STBB textbooks. Match the final topic lists with the exact textbook editions used by your school.</p>
+  </section>
+  <section class="page" id="page-labs">
+    <h1 class="page-title">Virtual Labs</h1><p class="page-intro">Guided digital activities and simulations for learning by exploring.</p>
+    <div class="page-grid">
+      <article class="info-card"><h3>⚡ Physics Lab</h3><p>Motion, forces, circuits and energy demonstrations.</p></article>
+      <article class="info-card"><h3>🧪 Chemistry Lab</h3><p>Elements, mixtures and reaction learning activities.</p></article>
+      <article class="info-card"><h3>🧬 Biology Lab</h3><p>Cells, diagrams and human body explorations.</p></article>
+      <article class="info-card"><h3>💻 Computer Lab</h3><p>Binary conversion, logic gates and coding practice.</p></article>
+      <article class="info-card"><h3>➗ Mathematics Lab</h3><p>Graphs, shapes, patterns and calculations.</p></article>
+    </div>
+  </section>
+  <section class="page" id="page-practice">
+    <h1 class="page-title">Practice Arena</h1><p class="page-intro">Topic-wise questions to strengthen understanding.</p>
+    <div class="page-grid">
+      <article class="info-card"><h3>Mathematics Practice</h3><p>Step-by-step exercises and problem solving.</p></article>
+      <article class="info-card"><h3>Science Practice</h3><p>Physics, Chemistry and Biology questions.</p></article>
+      <article class="info-card"><h3>English Practice</h3><p>Grammar, vocabulary and comprehension.</p></article>
+      <article class="info-card"><h3>Computer Practice</h3><p>Binary numbers, logic and computer basics.</p></article>
+    </div>
+  </section>
+  <section class="page" id="page-quizzes">
+    <h1 class="page-title">Quizzes & Tests</h1><p class="page-intro">Check your understanding with class-wise and topic-wise quizzes.</p>
+    <div class="page-grid">
+      <article class="info-card"><h3>Quick MCQ Quiz</h3><p>Short multiple-choice quizzes.</p></article>
+      <article class="info-card"><h3>Topic Test</h3><p>Test yourself on a selected lesson.</p></article>
+      <article class="info-card"><h3>Class Assessment</h3><p>Revision tests for Classes 6–10.</p></article>
+    </div>
+  </section>
+  <section class="page" id="page-books">
+    <h1 class="page-title">Sindh Textbook Library</h1>
+    <p class="page-intro">Class-wise shelves for Sindh Textbook Board books. Use the official STBB e-books portal to find and download available textbooks.</p>
+    <div class="page-grid">
+      <article class="info-card"><h3>📚 Class 6</h3><p>Sindh Textbook Board textbooks for Class 6.</p><div class="book-links"><a href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Official STBB e-Books ↗</a></div></article>
+      <article class="info-card"><h3>📚 Class 7</h3><p>Sindh Textbook Board textbooks for Class 7.</p><div class="book-links"><a href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Official STBB e-Books ↗</a></div></article>
+      <article class="info-card"><h3>📚 Class 8</h3><p>Sindh Textbook Board textbooks for Class 8.</p><div class="book-links"><a href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Official STBB e-Books ↗</a></div></article>
+      <article class="info-card"><h3>📚 Class 9</h3><p>Sindh Textbook Board textbooks for Class 9.</p><div class="book-links"><a href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Official STBB e-Books ↗</a></div></article>
+      <article class="info-card"><h3>📚 Class 10</h3><p>Sindh Textbook Board textbooks for Class 10.</p><div class="book-links"><a href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Official STBB e-Books ↗</a></div></article>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3>Official textbook source</h3><p>Books open on the Sindh Textbook Board e-books website. Select your class and subject there, then download the available PDF. This demo links to the official portal; it does not copy or host textbook PDFs.</p><a class="link" href="https://ebooks.stbb.edu.pk/" target="_blank" rel="noopener">Open Sindh Textbook Board e-Books website ↗</a></div>
+  </section>
+  <section class="page" id="page-gallery">
+    <h1 class="page-title">School Gallery</h1><p class="page-intro">A space for the school team.</p>
+    <div class="page-grid">
+      <article class="info-card"><div class="photo-placeholder">📷</div><h3>Ali Hassnain</h3><p>Developed by Ali Hassnain</p></article>
+      <article class="info-card"><div class="photo-placeholder">📷</div><h3>Project Partner</h3><p>School Team</p></article>
+    </div>
+  </section>
+  <section class="page" id="page-about">
+    <h1 class="page-title">About School</h1><p class="page-intro">A modern virtual learning space for Classes 6 to 10.</p>
+    <div class="panel"><h3>Sindh Public School</h3><p>Learn, practise and explore through organised subjects, digital books, virtual labs and quizzes.</p><p><b>Developed by Ali Hassnain</b></p></div>
+  </section>
+  <section class="page" id="page-settings">
+    <h1 class="page-title">Settings</h1><p class="page-intro">Personalise your learning portal.</p>
+    <div class="page-grid"><article class="info-card"><h3>Appearance</h3><p>Use the top-right button to switch light and dark mode.</p></article><article class="info-card"><h3>Language</h3><p>Choose English, Urdu or Sindhi from the language selector.</p></article><article class="info-card"><h3>School Logo</h3><p>Your provided school logo is shown in the sidebar.</p></article></div>
+  </section>
+  <div class="footer-credit">© Sindh Public School · Virtual Learning Portal<br><b>Developed by Ali Hassnain</b></div>
+
+</main>
+</div>
+
+<button class="chat-fab" id="chatToggle">✦ Ask AI Assistant</button>
+<div class="chatbox" id="chatbox">
+  <div class="chathead"><div><b>AI Learning Assistant</b><small>Ask about any subject or topic</small></div><button onclick="toggleChat()" style="background:transparent;color:white;font-size:20px">×</button></div>
+  <div class="chatmessages" id="messages"><div class="msg">Assalam-o-Alaikum! Ask me a question about Mathematics, Science, English or Computer. I will try to reply in your language.</div></div>
+  <div class="ai-config"><input id="geminiKey" type="password" placeholder="Paste your Gemini API key for live AI"><button onclick="saveGeminiKey()">Connect</button></div>
+  <div class="chatnote">Live AI needs a Gemini API key and internet. This browser-only connection is for testing; never publish a real API key in a public website.</div>
+  <div class="chatinput"><input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send</button></div>
+</div>
+<script>
+const root=document.documentElement;
+document.getElementById('themeBtn').onclick=()=>{let dark=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',dark?'dark':'light');document.getElementById('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('sps-theme',dark?'dark':'light')};
+if(localStorage.getItem('sps-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀'}
+document.getElementById('language').addEventListener('change',e=>{const v=e.target.value;document.documentElement.lang=v==='Urdu'?'ur':v==='Sindhi'?'sd':'en'});
+
+document.querySelectorAll('.nav a[data-page]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  event.preventDefault();
+  const name=link.dataset.page;
+  document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+  const target=document.getElementById('page-'+name);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav a[data-page]').forEach(a=>a.classList.toggle('active',a===link));
+  const labels={dashboard:'Home',classes:'Classes 6–10',subjects:'Subjects',labs:'Virtual Labs',practice:'Practice Arena',quizzes:'Quizzes & Tests',books:'Books Library',gallery:'Gallery',about:'About School',settings:'Settings'};
+  document.querySelector('.crumb').innerHTML='School Portal <span style="padding:0 6px">/</span><b>'+(labels[name]||'Home')+'</b>';
+  document.getElementById('sidebar').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+});
+
+
+
+const classTopicCatalogue = {"6": [["➗", "Mathematics", ["Whole Numbers and Place Value", "Factors and Multiples", "Fractions", "Decimals", "Basic Geometry", "Perimeter and Area", "Ratio and Proportion", "Data Handling"]], ["📘", "English", ["Reading Comprehension", "Parts of Speech", "Nouns and Pronouns", "Verbs and Tenses", "Adjectives and Adverbs", "Sentence Structure", "Paragraph Writing", "Vocabulary and Spellings"]], ["اردو", "Urdu", ["حمد و نعت", "نظم اور غزل کا تعارف", "سبق فہمی", "اسم، فعل اور حرف", "واحد جمع", "مذکر مؤنث", "محاورے", "خط اور مضمون نویسی"]], ["سنڌي", "Sindhi", ["نثر ۽ سبق", "شاعري ۽ نظم", "پڙهڻ ۽ سمجهڻ", "اسم ۽ فعل", "واحد ۽ جمع", "مذڪر ۽ مؤنث", "محاورا", "خط ۽ مضمون"]], ["🔬", "General Science", ["Living and Non-living Things", "Cells and Simple Organisms", "Human Body and Health", "Plants and Their Parts", "Matter and Materials", "Force and Motion", "Light and Sound", "Earth and Space"]], ["🌍", "Social Studies", ["Our Community", "Maps and Directions", "Landforms of Pakistan", "Weather and Climate", "Early Civilisations", "Culture and Heritage", "Natural Resources", "Citizenship"]], ["☪", "Islamiat", [" ایمان اور بنیادی عقائد", "قرآن مجید کا تعارف", "منتخب سورتیں", "احادیث مبارکہ", "سیرت النبی ﷺ", "عبادات اور نماز", "اخلاق و آداب", "حقوق العباد"]]], "7": [["➗", "Mathematics", ["Integers", "Rational Numbers", "Fractions and Decimals", "Ratio, Rate and Proportion", "Percentage", "Algebraic Expressions", "Lines and Angles", "Area, Volume and Data"]], ["📘", "English", ["Comprehension Skills", "Types of Nouns and Pronouns", "Tenses", "Active and Passive Voice (intro)", "Prepositions and Conjunctions", "Direct and Indirect Speech (intro)", "Letter Writing", "Stories and Paragraphs"]], ["اردو", "Urdu", ["نثری اسباق", "نظم اور غزل", "مرکزی خیال", "اسم کی اقسام", "فعل اور زمانے", "متضاد اور مترادف", "ضرب الامثال", "درخواست اور مضمون"]], ["سنڌي", "Sindhi", ["نثري سبق", "شاعري ۽ مرڪزي خيال", "اسم جون قسمون", "فعل ۽ زمانا", "هم معنيٰ لفظ", "متضاد لفظ", "پهاڪا ۽ چوڻيون", "درخواست ۽ مضمون"]], ["🔬", "General Science", ["Structure of Living Things", "Nutrition in Plants and Animals", "Human Body Systems", "Mixtures and Separation", "Elements and Compounds (intro)", "Heat and Temperature", "Electricity and Magnetism", "Environment and Ecosystems"]], ["🌍", "Social Studies", ["Geographical Regions of Pakistan", "Climate and Natural Vegetation", "Population and Resources", "Ancient and Medieval History", "Muslim Contributions to Learning", "Local Government", "Trade and Transport", "Rights and Responsibilities"]], ["☪", "Islamiat", ["عقائد اسلام", "قرآن فہمی اور منتخب سورتیں", "منتخب احادیث", "حیاتِ طیبہ ﷺ", "نماز، روزہ اور زکوٰۃ", "حسنِ اخلاق", "والدین اور اساتذہ کے حقوق", "معاشرتی ذمہ داریاں"]]], "8": [["➗", "Mathematics", ["Rational and Irrational Numbers", "Exponents and Powers", "Square Roots", "Algebraic Expressions", "Linear Equations", "Factorisation (intro)", "Geometry and Constructions", "Mensuration and Statistics"]], ["📘", "English", ["Reading and Inference", "Parts of Speech Revision", "Present, Past and Future Tenses", "Punctuation", "Subject-Verb Agreement", "Active and Passive Voice", "Direct and Indirect Speech", "Formal Letters and Essays"]], ["اردو", "Urdu", ["نثری و شعری اسباق", "تشریح اور خلاصہ", "مرکبات", "حروف اور جملوں کی اقسام", "محاورات و ضرب الامثال", "رموزِ اوقاف", "خطوط اور درخواستیں", "مضمون نویسی"]], ["سنڌي", "Sindhi", ["نثر ۽ شاعري", "سبق جو خلاصو", "گرامر ۽ جملن جون قسمون", "مرڪب لفظ", "محاورا ۽ پهاڪا", "رموز اوقاف", "خط ۽ درخواست", "مضمون نويسي"]], ["🔬", "General Science", ["Human Organ Systems", "Reproduction and Growth", "Microorganisms", "Elements, Compounds and Mixtures", "Physical and Chemical Changes", "Pressure and Machines", "Light, Sound and Energy", "Pollution and Conservation"]], ["🌍", "Social Studies", ["Physical Geography of Pakistan", "Natural Disasters", "Resources and Industries", "Historical Developments in South Asia", "Constitution and Government (intro)", "Economic Activities", "Population and Urbanisation", "Peace and Global Citizenship"]], ["☪", "Islamiat", ["توحید و رسالت", "قرآن مجید اور منتخب سورتیں", "احادیث اور تعلیمات", "سیرتِ نبوی ﷺ", "عبادات اور معاملات", "اسلامی معاشرت", "حقوق العباد", "صبر، شکر اور امانت"]]], "9": [["➗", "Mathematics", ["Real Numbers", "Sets and Functions", "Algebraic Expressions and Formulae", "Factorisation", "Linear Equations and Inequalities", "Quadratic Equations", "Coordinate Geometry", "Trigonometry (intro)", "Geometry and Theorems", "Statistics"]], ["📘", "English", ["Reading Comprehension", "Vocabulary and Context", "Grammar and Sentence Structure", "Tenses and Modals", "Active and Passive Voice", "Direct and Indirect Speech", "Essay and Paragraph Writing", "Letters and Applications", "Translation and Summary"]], ["اردو", "Urdu", ["نثری اسباق", "شاعری: نظم اور غزل", "تشریحِ اشعار", "خلاصہ نویسی", "قواعد و انشا", "محاورات و ضرب الامثال", "خطوط اور درخواستیں", "مضمون نویسی"]], ["سنڌي", "Sindhi", ["نثري سبق", "شاعري ۽ تشريح", "مرڪزي خيال ۽ خلاصو", "گرامر ۽ صرف و نحو", "هم معنيٰ ۽ ابتڙ لفظ", "پهاڪا ۽ محاورا", "خط ۽ درخواست", "مضمون نويسي"]], ["⚛", "Physics", ["Physical Quantities and Measurement", "Kinematics", "Dynamics", "Turning Effect of Forces", "Gravitation", "Work, Energy and Power", "Properties of Matter", "Thermal Properties of Matter", "Transfer of Heat"]], ["🧪", "Chemistry", ["Fundamentals of Chemistry", "Structure of Atom", "Periodic Table and Periodicity", "Chemical Bonding", "Physical States of Matter", "Solutions", "Electrochemistry (intro)", "Chemical Reactivity"]], ["🧬", "Biology", ["Introduction to Biology", "Solving a Biological Problem", "Biodiversity", "Cells and Tissues", "Cell Cycle", "Enzymes", "Bioenergetics", "Nutrition", "Transport"]], ["💻", "Computer Science", ["Introduction to Systems", "Information and Communication Technology", "Data and Information", "Binary Number System", "Number System Conversion", "Boolean Algebra", "Logic Gates", "Computer Networks", "Problem Solving and Algorithms"]], ["🇵🇰", "Pakistan Studies", ["Ideological Basis of Pakistan", "Making of Pakistan", "Land and Environment", "Climate and Natural Resources", "Population and Society", "Constitutional Development", "Citizenship and National Identity"]], ["☪", "Islamiat", ["قرآن مجید کا مطالعہ", "منتخب احادیث", "ایمان اور عبادات", "سیرت النبی ﷺ", "اسلامی اخلاق", "معاشرتی اور معاشی تعلیمات", "حقوق اللہ اور حقوق العباد"]]], "10": [["➗", "Mathematics", ["Quadratic Equations", "Theory of Quadratic Equations", "Variations", "Partial Fractions", "Sets and Functions", "Basic Statistics", "Introduction to Trigonometry", "Trigonometric Identities", "Chords and Arcs", "Practical Geometry"]], ["📘", "English", ["Textbook Prose and Poetry", "Comprehension and Critical Reading", "Grammar and Sentence Correction", "Tenses and Clauses", "Pair of Words and Vocabulary", "Direct and Indirect Speech", "Translation", "Essay and Letter Writing", "Summary and Precis"]], ["اردو", "Urdu", ["نثری اسباق اور مرکزی خیال", "نظم و غزل کی تشریح", "خلاصہ نویسی", "قواعد و انشا", "محاورات و ضرب الامثال", "تذکیر و تانیث اور واحد جمع", "خطوط اور درخواستیں", "مضمون نویسی"]], ["سنڌي", "Sindhi", ["نثري سبق ۽ خلاصو", "شاعري ۽ تشريح", "مرڪزي خيال", "گرامر ۽ جملن جي بناوت", "هم معنيٰ ۽ ابتڙ لفظ", "پهاڪا ۽ محاورا", "خط ۽ درخواست", "مضمون نويسي"]], ["⚛", "Physics", ["Simple Harmonic Motion and Waves", "Sound", "Geometrical Optics", "Electrostatics", "Current Electricity", "Electromagnetism", "Basic Electronics", "Information and Communication Technology", "Atomic and Nuclear Physics"]], ["🧪", "Chemistry", ["Chemical Equilibrium", "Acids, Bases and Salts", "Organic Chemistry", "Hydrocarbons", "Biochemistry", "The Atmosphere", "Water", "Chemical Industries"]], ["🧬", "Biology", ["Gaseous Exchange", "Homeostasis", "Coordination and Control", "Support and Movement", "Reproduction", "Inheritance", "Man and His Environment", "Biotechnology", "Pharmacology"]], ["💻", "Computer Science", ["Problem Solving and Algorithm Design", "Programming Fundamentals", "Data Types and Operators", "Input and Output", "Conditional Statements", "Loops and Iteration", "Arrays and Data Structures (intro)", "Web and Internet Concepts", "Digital Citizenship and Cyber Safety"]], ["🇵🇰", "Pakistan Studies", ["Pakistan Movement", "Constitutional and Political Development", "Land and Climate", "Natural Resources and Agriculture", "Population and Economic Development", "Pakistan in the World", "National Integration"]], ["☪", "Islamiat", ["قرآن و حدیث کی تعلیمات", "عقائد اور عبادات", "سیرت النبی ﷺ", "اسلامی نظامِ زندگی", "اخلاق و کردار", "حقوق العباد", "معاشرتی مسائل اور اسلامی رہنمائی"]]]};
+const subjectDescriptions = {
+ 'Mathematics':'Concepts, examples and problem solving.',
+ 'English':'Grammar, reading, vocabulary and writing.',
+ 'Urdu':'اردو زبان، قواعد، مطالعہ اور تحریر۔',
+ 'Sindhi':'سنڌي ٻولي، گرامر، پڙهڻ ۽ لکڻ۔',
+ 'General Science':'Science concepts, observation and everyday applications.',
+ 'Social Studies':'Geography, history, society and citizenship.',
+ 'Islamiat':'اسلامی تعلیمات، عبادات، سیرت اور اخلاق۔',
+ 'Computer Studies':'Computer basics, digital skills and computational thinking.',
+ 'Physics':'Physical laws, concepts, numericals and experiments.',
+ 'Chemistry':'Matter, atoms, reactions and chemical principles.',
+ 'Biology':'Living organisms, cells, systems and life processes.',
+ 'Computer Science':'Algorithms, binary numbers, logic and programming.',
+ 'Pakistan Studies':'Pakistan history, geography, society and development.'
+};
+let activeClass = '6';
+let activeSubject = '';
+let activeChapter = '';
+
+function renderClassSubjects(){
+ activeClass=document.getElementById('subjectClassSelect').value;
+ const items=classTopicCatalogue[activeClass]||[];
+ const grid=document.getElementById('classSubjectsGrid');
+ document.getElementById('subjectCount').textContent=items.length+' subjects · Class '+activeClass;
+ grid.innerHTML='';
+ grid.hidden=false;
+ document.getElementById('chapterSection').hidden=true;
+ document.getElementById('lessonSection').hidden=true;
+ items.forEach(([icon,name,chapters])=>{
+  const card=document.createElement('button');card.type='button';card.className='info-card subject-topic-card subject-select-card';
+  const top=document.createElement('div');top.className='subject-card-top';
+  const symbol=document.createElement('div');symbol.className='subject-symbol';symbol.textContent=icon;
+  const heading=document.createElement('div');heading.innerHTML='<h3></h3><span class="topic-total"></span>';
+  heading.querySelector('h3').textContent=name;
+  heading.querySelector('.topic-total').textContent=chapters.length+' chapters';
+  top.append(symbol,heading);card.append(top);
+  const desc=document.createElement('p');desc.textContent=subjectDescriptions[name]||'Class-wise learning subject.';card.append(desc);
+  const hint=document.createElement('span');hint.className='open-subject-hint';hint.textContent='Open subject and view chapters →';card.append(hint);
+  card.addEventListener('click',()=>openSubject(activeClass,name));
+  grid.append(card);
+ });
+}
+function openSubject(cls,subject){
+ activeClass=cls;activeSubject=subject;
+ const entry=(classTopicCatalogue[cls]||[]).find(x=>x[1]===subject);
+ if(!entry)return;
+ document.getElementById('classSubjectsGrid').hidden=true;
+ document.getElementById('chapterSection').hidden=false;
+ document.getElementById('lessonSection').hidden=true;
+ document.getElementById('selectedClassLabel').textContent='CLASS '+cls;
+ document.getElementById('selectedSubjectHeading').textContent=subject;
+ const grid=document.getElementById('chaptersGrid');grid.innerHTML='';
+ entry[2].forEach((chapter,index)=>{
+  const card=document.createElement('button');card.type='button';card.className='chapter-card';
+  const number=document.createElement('span');number.className='chapter-number';number.textContent='CHAPTER '+String(index+1).padStart(2,'0');
+  const title=document.createElement('strong');title.textContent=chapter;
+  const action=document.createElement('span');action.className='chapter-open';action.textContent='Open chapter →';
+  card.append(number,title,action);card.addEventListener('click',()=>openChapter(cls,subject,chapter,index+1));
+  grid.append(card);
+ });
+ document.getElementById('chapterSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const savedLearningPoints = {
+ '9|Physics|Physical Quantities and Measurement': [
+  {title:'Physical Quantities',definition:'A physical quantity is a property of a body or phenomenon that can be measured.',meaning:'If something can be measured and expressed with a number and a unit, it is a physical quantity.',example:'The length of a desk may be 1.2 metres. Here, 1.2 is the numerical value and metre is the unit.',formula:'Physical quantity = numerical value × unit',practice:'Name three physical quantities that you can measure in your classroom.'},
+  {title:'Base and Derived Quantities',definition:'Base quantities are independent quantities. Derived quantities are obtained by combining base quantities mathematically.',meaning:'Length, mass and time are examples of base quantities. Speed and area are derived quantities.',example:'Area = length × width, so its SI unit is metre × metre = m².',formula:'Area = length × width',practice:'Is speed a base quantity or a derived quantity? Give a reason.'},
+  {title:'International System of Units (SI)',definition:'The International System of Units (SI) is the internationally agreed system of standard measurement units.',meaning:'Scientists use standard units so that measurements can be understood and compared everywhere.',example:'The SI unit of length is metre (m), mass is kilogram (kg), and time is second (s).',formula:'',practice:'Write the SI units of length, mass, time and temperature.'},
+  {title:'Scientific Notation',definition:'Scientific notation expresses a number as a value from 1 up to but not including 10 multiplied by a power of 10.',meaning:'It makes very large and very small numbers easier to write and compare.',example:'450000 = 4.5 × 10⁵.',formula:'a × 10ⁿ, where 1 ≤ a < 10',practice:'Write 7200000 in scientific notation.'},
+  {title:'Prefixes',definition:'Prefixes are symbols placed before SI units to represent multiples or fractions of a unit.',meaning:'They help us write measurements conveniently, such as kilometre for 1000 metres.',example:'1 kilometre (km) = 1000 metres (m).',formula:'1 km = 10³ m; 1 cm = 10⁻² m',practice:'Convert 3.5 km into metres.'},
+  {title:'Measuring Instruments',definition:'A measuring instrument is a device used to measure a physical quantity.',meaning:'Different instruments are designed for different measurements and levels of precision.',example:'A metre rule measures length, a stopwatch measures time, and a balance measures mass.',formula:'',practice:'Choose a suitable instrument to measure the thickness of a coin.'},
+  {title:'Errors in Measurement',definition:'Measurement error is the difference between a measured value and the true or accepted value.',meaning:'Every measurement has some uncertainty. Careful instrument use helps reduce it.',example:'If a length is recorded as 10.2 cm while the accepted value is 10.0 cm, the difference is 0.2 cm.',formula:'Absolute error = |measured value − accepted value|',practice:'Why should you read a scale at eye level?'}
+ ],
+
+ '9|Biology|Introduction to Biology': [
+  {title:'Biology',definition:'Biology is the branch of science that studies living organisms and their life processes.',meaning:'Biology helps us understand how plants, animals and microorganisms live, grow, reproduce and interact with their environment.',example:'Studying how a seed grows into a plant is an example of biology.',formula:'',practice:'Define biology in your own words.'},
+  {title:'Major Divisions of Biology',definition:'The major divisions of biology include botany, zoology and microbiology.',meaning:'Botany deals with plants, zoology deals with animals, and microbiology deals with microscopic organisms.',example:'A scientist studying mango trees works in botany; one studying insects works in zoology.',formula:'',practice:'Name the branch of biology that studies microorganisms.'},
+  {title:'Branches of Biology',definition:'Branches of biology are specialised fields that study particular aspects of living organisms.',meaning:'As biology is a wide subject, scientists focus on areas such as morphology, anatomy, physiology, cell biology, genetics and ecology.',example:'Anatomy studies the internal structure of organisms, while physiology studies how their body parts function.',formula:'',practice:'Differentiate between anatomy and physiology.'},
+  {title:'Levels of Biological Organization',definition:'Biological organization describes the arrangement of living matter from simpler units to more complex systems.',meaning:'In a multicellular organism, cells form tissues, tissues form organs, organs work together in organ systems, and organ systems make an organism.',example:'Muscle cells form muscle tissue; muscle tissue is part of organs such as the heart.',formula:'Cell → Tissue → Organ → Organ system → Organism',practice:'Arrange these in order: organ, cell, tissue, organ system.'},
+  {title:'Characteristics of Living Organisms',definition:'Living organisms show life processes such as nutrition, respiration, growth, movement, sensitivity, excretion and reproduction.',meaning:'These processes help organisms obtain energy, respond to their surroundings, remove wastes and continue their species.',example:'A green plant makes food by photosynthesis and grows towards light.',formula:'',practice:'Write any four characteristics of living organisms.'},
+  {title:'Biology and Other Sciences',definition:'Biology is connected with other sciences to understand living organisms more completely.',meaning:'Biochemistry uses chemistry to study substances and reactions in living things; biophysics applies principles of physics to biological processes; biotechnology uses biological systems for useful products.',example:'The study of enzymes involves biology and chemistry.',formula:'',practice:'What does biochemistry study?'},
+  {title:'Importance of Biology in Daily Life',definition:'Biology contributes to health, agriculture, food production, environmental protection and many other areas of life.',meaning:'Biological knowledge helps people understand diseases, improve crops, protect ecosystems and use living resources responsibly.',example:'Vaccination uses biological knowledge to help protect people from certain infectious diseases.',formula:'',practice:'Give two examples of how biology is useful in everyday life.'},
+  {title:'Biology-Related Professions',definition:'Biology-related professions are careers that use biological knowledge and skills.',meaning:'Examples include medicine, veterinary science, agriculture, fisheries, forestry, biotechnology and research.',example:'A veterinarian uses biological knowledge to diagnose and treat animals.',formula:'',practice:'Name two professions that require knowledge of biology.'}
+ ],
+
+};
+
+function openClassFromHome(cls){
+ const selector=document.getElementById('subjectClassSelect');
+ if(selector)selector.value=cls;
+ showPage('subjects');
+ renderClassSubjects();
+}
+
+
+function buildSavedChapterNotes(cls,subject,chapter){
+ const key=subject.toLowerCase();
+ let notes=[];
+ if(key==='mathematics'){
+  notes=[
+   ['Main concept',`This chapter focuses on ${chapter}. Identify the mathematical terms, symbols and rules used in the chapter.`,`Read the question carefully and identify the given information and what must be found.`,`For each exercise, write the given values first, choose the relevant rule, then show each calculation step.`,`Write the main rule or formula used in ${chapter}.`],
+   ['Rules and methods',`Mathematical rules help solve questions in a clear and consistent way.`,`Learn the steps in the order shown in your classwork and note any conditions for using a rule.`,`Check signs, units, substitutions and calculations at every step.`,`Explain one method used in this chapter.`],
+   ['Worked practice',`A worked example shows how a method is applied to a question.`,`Start with a simple textbook-style question and solve it one step at a time.`,`After solving, substitute or check the result where possible.`,`Solve one question from this chapter and verify your answer.`],
+   ['Exam revision',`Revision means practising the important skills and recognising common question types.`,`Review definitions, formulas, diagrams or constructions that appear in your lessons.`,`Practise both short questions and complete exercise problems.`,`List three important things to revise from ${chapter}.`]
+  ];
+ }else if(['physics','chemistry','biology','general science'].includes(key)){
+  notes=[
+   ['Main idea',`${chapter} is the central topic of this chapter.`,`Understand what the topic means, what it describes and why it is studied.`,`Connect the concept with a familiar observation from nature, health, materials or everyday life.`,`Write the main idea of ${chapter} in two or three sentences.`],
+   ['Key terms and definitions',`Scientific terms give precise names to concepts, quantities, structures and processes.`,`Learn the important terms introduced under ${chapter} and distinguish terms that sound similar.`,`Make a short glossary: term, definition and one example.`,`Define two important terms related to ${chapter}.`],
+   ['Processes, facts and relationships',`Science explains how parts, events or quantities are related.`,`Study the sequence, labelled parts, causes and effects, and any laws or principles taught in this chapter.`,`Use a labelled diagram, flow chart or comparison table when it helps explain the topic.`,`Describe one important process or relationship from this chapter.`],
+   ['Examples and applications',`Examples show how scientific ideas are observed or used.`,`Relate the chapter to a real-life situation, experiment, health issue or natural event.`,`For numerical topics, write the given data, formula, substitution and unit.`,`Give one example or application of ${chapter}.`],
+   ['Quick revision',`A good revision summary contains the chapter's central idea, key terms and most important facts.`,`Review textbook headings, diagrams, activities, laws and end-of-chapter questions.`,`Practise explaining the topic without looking at the notes.`,`Write five short points you would include in an exam answer.`]
+  ];
+ }else if(['english','urdu','sindhi'].includes(key)){
+  notes=[
+   ['Lesson / topic overview',`${chapter} is the focus of this part of the course.`,`Read the complete lesson or text first to understand its subject and context.`,`Identify the central idea, important events or arguments, and the writer's purpose.`,`Write the central idea of ${chapter}.`],
+   ['Important vocabulary',`Vocabulary means the important words and expressions used in a lesson.`,`Learn difficult words, meanings, correct pronunciation and how each word is used in a sentence.`,`Make your own sentences using the new words.`,`Write five important words from this lesson with their meanings.`],
+   ['Main points and explanation',`A good explanation presents the main points in a clear order.`,`Separate the main idea from supporting details and note important lines or examples from the text.`,`For poetry, identify the theme, speaker, imagery and meaning of the verses.`,`Explain two important points from ${chapter}.`],
+   ['Language and writing skills',`Language skills include grammar, reading, speaking and writing.`,`Review the grammar or writing skill linked to this lesson and learn its correct use.`,`Practise a short paragraph, answer or sentence using the lesson's vocabulary.`,`Write a short answer about the lesson using complete sentences.`],
+   ['Exam revision',`Revision checks understanding of the text as well as language skills.`,`Prepare the central idea, word meanings, short questions and any required explanation or summary.`,`Answer in your own words while keeping the meaning accurate.`,`Write three likely short questions from this lesson.`]
+  ];
+ }else{
+  notes=[
+   ['Topic overview',`${chapter} is the main topic of this chapter.`,`Understand the topic, its background and the reason it is included in the course.`,`Connect the topic with the examples and explanations discussed in class.`,`Summarise ${chapter} in your own words.`],
+   ['Important terms and ideas',`Key terms help explain the main ideas of a topic accurately.`,`Learn the important names, terms, definitions, concepts and references associated with this chapter.`,`Prepare a small list of terms with their meanings and one relevant example.`,`Write three important terms from ${chapter}.`],
+   ['Main points',`Main points are the essential facts and ideas needed to understand a chapter.`,`Arrange the important points in a logical order and distinguish facts from examples.`,`Use headings and short bullet points to make revision easier.`,`Write four main points from this chapter.`],
+   ['Examples and applications',`Examples help connect a topic with real situations and familiar experiences.`,`Study the examples given in the lesson and understand what each one demonstrates.`,`Explain an example in your own words without changing its meaning.`,`Give one relevant example of ${chapter}.`],
+   ['Exam revision',`Exam preparation requires clear understanding and organised answers.`,`Review chapter headings, important facts, key terms and the exercise questions.`,`Practise short answers and one detailed answer using clear headings.`,`Prepare a short revision note for ${chapter}.`]
+  ];
+ }
+ return notes.map(([title,definition,meaning,example,practice])=>({title,definition,meaning,example,practice,formula:''}));
+}
+
+function openChapter(cls,subject,chapter,number){
+ activeClass=cls;activeSubject=subject;activeChapter=chapter;
+ document.getElementById('chapterSection').hidden=true;
+ document.getElementById('lessonSection').hidden=false;
+ document.getElementById('lessonBreadcrumb').textContent='CLASS '+cls+' · '+subject.toUpperCase()+' · CHAPTER '+number;
+ document.getElementById('lessonHeading').textContent=chapter;
+ const lessonKey=cls+'|'+subject+'|'+chapter;
+ if(!savedLearningPoints[lessonKey]) savedLearningPoints[lessonKey]=buildSavedChapterNotes(cls,subject,chapter);
+ const points=savedLearningPoints[lessonKey];
+ const grid=document.getElementById('learningPointsGrid');
+ grid.innerHTML='';
+ document.getElementById('lessonStatus').textContent=points.length ? points.length+' saved learning points' : 'Lesson content not added yet';
+ if(points.length){
+  points.forEach((point,index)=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='learning-point-card';
+   button.innerHTML='<strong></strong><small>Open saved definition and example →</small>';
+   button.querySelector('strong').textContent=(index+1)+'. '+point.title;
+   button.addEventListener('click',()=>showSavedPoint(point,button));
+   grid.append(button);
+  });
+  showSavedPoint(points[0],grid.firstElementChild);
+  if(cls==='9' && subject==='Biology' && chapter==='Introduction to Biology'){
+   const sourceNote=document.createElement('p');
+   sourceNote.className='lesson-source-note';
+   sourceNote.textContent='Study notes prepared for learning. Check terminology and topic order against the exact STBB textbook edition used by your school.';
+   document.getElementById('lessonContent').append(sourceNote);
+  }
+ }else{
+  document.getElementById('lessonContent').innerHTML='<div class="lesson-placeholder"><b>Lesson notes are unavailable</b><p>Please return to the chapter list and open this chapter again.</p></div>';
+ }
+ document.getElementById('lessonSection').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showSavedPoint(point,button){
+ document.querySelectorAll('.learning-point-card').forEach(x=>x.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const content=document.getElementById('lessonContent');
+ content.innerHTML='';
+ [['Definition',point.definition],['Simple meaning',point.meaning],['Formula',point.formula],['Worked example',point.example],['Practice question',point.practice]].forEach(([heading,value])=>{
+  if(!value)return;
+  const h=document.createElement('h3');h.textContent=heading;content.append(h);
+  const p=document.createElement('p');p.textContent=value;content.append(p);
+ });
+ document.getElementById('lessonStatus').textContent='Saved lesson · '+point.title;
+ if(!document.getElementById('generalNotesNotice')){
+  const notice=document.createElement('p');notice.id='generalNotesNotice';notice.className='lesson-source-note';
+  notice.textContent='Main-point study notes for revision. These are general learning notes, not a verified word-for-word STBB textbook transcription. Match exact chapter details with your school textbook.';
+  content.append(notice);
+ }
+}
+function escapeLessonText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function backToSubjects(){
+ document.getElementById('chapterSection').hidden=true;
+ document.getElementById('lessonSection').hidden=true;
+ document.getElementById('classSubjectsGrid').hidden=false;
+}
+function backToChapters(){
+ document.getElementById('lessonSection').hidden=true;
+ document.getElementById('chapterSection').hidden=false;
+}
+function renderLessonText(raw){
+ const safe=escapeLessonText(raw);
+ return safe.split(/\n{2,}/).map(block=>{
+  const lines=block.split('\n');
+  if(lines.every(line=>/^\s*(?:[-•*]|\d+[.)])\s+/.test(line))){
+   return '<ul>'+lines.map(line=>'<li>'+line.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'')+'</li>').join('')+'</ul>';
+  }
+  if(/^#{1,3}\s/.test(lines[0])){
+   const heading=lines.shift().replace(/^#{1,3}\s/,'');
+   return '<h3>'+heading+'</h3><p>'+lines.join('<br>')+'</p>';
+  }
+  return '<p>'+block.replace(/\n/g,'<br>')+'</p>';
+ }).join('');
+}
+function showPage(name){
+ if(name==='subjects') renderClassSubjects();
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+ const target=document.getElementById('page-'+name); if(target) target.classList.add('active');
+ document.querySelectorAll('.nav a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+ const labels={dashboard:'Home',classes:'Classes 6–10',subjects:'Subjects',labs:'Virtual Labs',practice:'Practice Arena',quizzes:'Quizzes & Tests',books:'Books Library',gallery:'Gallery',about:'About School',settings:'Settings'};
+ const crumb=document.querySelector('.crumb'); if(crumb) crumb.innerHTML='School Portal <span style="padding:0 6px">/</span><b>'+(labels[name]||'Home')+'</b>';
+ document.getElementById('sidebar').classList.remove('show'); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleChat(){document.getElementById('chatbox').classList.toggle('open')}
+document.getElementById('chatToggle').onclick=toggleChat;
+async function saveGeminiKey(){
+ const key=document.getElementById('geminiKey').value.trim();
+ const button=document.querySelector('.ai-config button');
+ const messages=document.getElementById('messages');
+ if(!key){alert('Please paste your Gemini API key first.');return;}
+ button.disabled=true;button.textContent='Testing…';
+ const status=document.createElement('div');status.className='msg';status.textContent='Testing Gemini connection…';messages.appendChild(status);messages.scrollTop=messages.scrollHeight;
+ try{
+  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+encodeURIComponent(key),{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({contents:[{role:'user',parts:[{text:'Reply with exactly: Connection successful.'}]}],generationConfig:{temperature:0,maxOutputTokens:20}})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data?.error?.message||'Gemini request failed');
+  sessionStorage.setItem('sps-gemini-key',key);
+  status.textContent='Connected successfully. You can now ask your learning questions.';
+  document.getElementById('geminiKey').value='••••••••••••••••';
+ }catch(err){
+  sessionStorage.removeItem('sps-gemini-key');
+  status.textContent='Connection failed: '+err.message;
+ }finally{button.disabled=false;button.textContent='Connect';messages.scrollTop=messages.scrollHeight;}
+}
+async function sendMsg(){
+ const input=document.getElementById('chatInput'), value=input.value.trim();if(!value)return;
+ const box=document.getElementById('messages'),u=document.createElement('div');u.className='msg user';u.textContent=value;box.appendChild(u);
+ input.value='';
+ const key=sessionStorage.getItem('sps-gemini-key');
+ if(!key){
+  const n=document.createElement('div');n.className='msg';n.textContent='Live AI is not connected yet. Add a Gemini API key above to enable real answers. I will not pretend a fixed sample reply is an AI answer.';box.appendChild(n);box.scrollTop=box.scrollHeight;return;
+ }
+ const loading=document.createElement('div');loading.className='msg';loading.textContent='Thinking…';box.appendChild(loading);box.scrollTop=box.scrollHeight;
+ try{
+  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+encodeURIComponent(key),{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({systemInstruction:{parts:[{text:'You are the friendly Sindh Public School learning assistant for students in Classes 6 to 10. Reply in the same language the student uses: English, Urdu, Sindhi or Roman Urdu. Listen to the exact question, answer naturally, and explain school concepts with definitions, examples and step-by-step help. If unsure, say so; never invent facts. Keep replies respectful and age-appropriate.'}]},contents:[{role:'user',parts:[{text:value}]}],generationConfig:{temperature:0.5,maxOutputTokens:700}})
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data?.error?.message||'Gemini request failed');
+  const answer=data?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('').trim();
+  loading.textContent=answer||'I could not generate an answer. Please try asking in a different way.';
+ }catch(err){loading.textContent='AI connection error: '+err.message;}
+ box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
